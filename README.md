@@ -7,7 +7,8 @@ Homebrew casks and formulae by A.J. Brown.
 Run GitHub Actions jobs on your Mac in throwaway Tart VMs, alongside your other runners. [Website and docs](https://ajbrown.github.io/tart-runner/)
 
 ```bash
-brew trust --cask ajbrown/tap/tart-runner     # Homebrew 7+ asks you to trust third-party casks once
+brew tap ajbrown/tap
+brew trust --cask ajbrown/tap/tart-runner     # Homebrew 7+ loads third-party casks only once you trust them
 brew install --cask ajbrown/tap/tart-runner
 ```
 
