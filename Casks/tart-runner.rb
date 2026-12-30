@@ -1,6 +1,6 @@
 cask "tart-runner" do
-  version "0.2.1"
-  sha256 "8983f98ab3f51eb796d44fb7832a4f270ca555a908337fa0419f488dd41780c5"
+  version "0.2.2"
+  sha256 "f69d07eead32837ef1f9957a4f165cf2f40b4132b3450159c86df11ec936ec7a"
 
   url "https://github.com/ajbrown/tart-runner/releases/download/v#{version}/TartRunner-#{version}.zip"
   name "Tart Runner"
