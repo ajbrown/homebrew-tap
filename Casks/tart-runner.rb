@@ -1,6 +1,8 @@
+# The source of Casks/tart-runner.rb in ajbrown/homebrew-tap. The update-homebrew-cask workflow copies
+# this file there on each release and fills in the version and sha256 below; edit it here, not in the tap.
 cask "tart-runner" do
-  version "0.2.2"
-  sha256 "f69d07eead32837ef1f9957a4f165cf2f40b4132b3450159c86df11ec936ec7a"
+  version "0.2.3"
+  sha256 "c43cbbb3a0b923a5f3771ea245149196d8e166e46255a8cfa4d2b9c167776513"
 
   url "https://github.com/ajbrown/tart-runner/releases/download/v#{version}/TartRunner-#{version}.zip"
   name "Tart Runner"
@@ -18,10 +20,12 @@ cask "tart-runner" do
   app "TartRunner.app"
   binary "#{appdir}/TartRunner.app/Contents/Resources/bin/tart-runner"
 
-  # Stop runners first, so their VMs are deleted and their GitHub registrations removed.
+  # Homebrew runs these steps for `brew upgrade` and `brew reinstall` as well as `brew uninstall`.
+  # The hook returns at once, waits for Homebrew to finish, and stops the runners (deleting their
+  # VMs and GitHub registrations) only if the app is then gone. An upgrade leaves them running.
   uninstall early_script: {
               executable:   "#{appdir}/TartRunner.app/Contents/Resources/bin/tart-runner",
-              args:         ["stop", "--now"],
+              args:         ["uninstall-hook"],
               must_succeed: false,
             },
             quit:         "com.bluminal.tartrunner"
